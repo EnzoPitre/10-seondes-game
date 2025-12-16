@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>You Have 10 Seconds: ULTRA HARDCORE</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --accent-color: #0f0; 
+            --danger-color: #f00;
+            --warn-color: #ff0;
+            --text-color: #fff;
+            --font-main: 'Courier New', Courier, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none; 
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* --- CRT EFFECT --- */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.2) 50%,
+                rgba(0,0,0,0.2)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* --- UI HEADER --- */
+        #ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 10;
+            pointer-events: none;
+            text-shadow: 0 0 5px var(--accent-color);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        #timer-bar-container {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: #222;
+            z-index: 9;
+        }
+
+        #timer-bar {
+            width: 100%;
+            height: 100%;
+            background-color: var(--accent-color);
+            transform-origin: left;
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        /* --- GAME CONTAINER --- */
+        #game-area {
+            flex: 1;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            cursor: crosshair;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes shake {
+            0% { transform: translate(2px, 2px) rotate(0deg); }
+            10% { transform: translate(-2px, -4px) rotate(-2deg); }
+            20% { transform: translate(-6px, 0px) rotate(2deg); }
+            30% { transform: translate(6px, 4px) rotate(0deg); }
+            40% { transform: translate(2px, -2px) rotate(2deg); }
+            50% { transform: translate(-2px, 4px) rotate(-2deg); }
+            60% { transform: translate(-6px, 2px) rotate(0deg); }
+            70% { transform: translate(6px, 2px) rotate(-2deg); }
+            80% { transform: translate(-2px, -2px) rotate(2deg); }
+            90% { transform: translate(2px, 4px) rotate(0deg); }
+            100% { transform: translate(2px, -4px) rotate(-2deg); }
+        }
+
+        .shake-anim {
+            animation: shake 0.4s;
+        }
+
+        /* --- SCREENS --- */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.96);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+            transition: opacity 0.3s;
+        }
+
+        .hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--text-color);
+            text-shadow: 3px 3px 0px var(--danger-color);
+            text-align: center;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--danger-color);
+            margin: 1rem 0 2rem 0;
+            text-shadow: 0 0 10px var(--danger-color);
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 3rem;
+            text-align: center;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        button.btn-main {
+            background: var(--text-color);
+            border: 2px solid #fff;
+            color: #000;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 2px;
+            transition: all 0.1s;
+            font-family: var(--font-main);
+            box-shadow: 5px 5px 0 var(--danger-color);
+        }
+
+        button.btn-main:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0 var(--danger-color);
+            background: var(--accent-color);
+        }
+
+        button.btn-main:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0 var(--danger-color);
+        }
+
+        /* --- LEVEL 1: Target --- */
+        .target-btn {
+            width: 50px;
+            height: 50px;
+            background: transparent;
+            border: 4px solid var(--accent-color);
+            border-radius: 50%;
+            position: absolute;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--accent-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+        }
+        .target-btn::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            border-radius: 50%;
+        }
+
+        /* --- LEVEL 2: Masher --- */
+        .masher-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+        .masher-count {
+            font-size: 8rem;
+            font-weight: bold;
+            color: var(--text-color);
+            text-shadow: 4px 4px 0 var(--danger-color);
+        }
+
+        /* --- LEVEL 3: Dodger --- */
+        .player-cursor {
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            position: absolute;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 20;
+            box-shadow: 0 0 15px #fff;
+        }
+        .hazard {
+            position: absolute;
+            background-color: var(--danger-color);
+            box-shadow: 0 0 8px var(--danger-color);
+            border-radius: 2px;
+        }
+
+        /* --- LEVEL 4: Grid --- */
+        .grid-container {
+            display: grid;
+            gap: 10px;
+            padding: 10px;
+            max-width: 900px;
+        }
+        .grid-item {
+            background-color: #222;
+            border: 1px solid #444;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            transition: transform 0.05s;
+        }
+        .grid-item:active { background: #fff; color: #000; }
+
+        /* --- LEVEL 5: Hold --- */
+        .hold-btn {
+            width: 160px;
+            height: 160px;
+            border: 8px solid #444;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+        .hold-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            background-color: var(--accent-color);
+            z-index: 1;
+        }
+        .hold-text {
+            position: relative;
+            z-index: 2;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #fff;
+            mix-blend-mode: exclusion;
+        }
+
+        /* --- LEVEL 6: Sequence --- */
+        .seq-btn {
+            width: 70px;
+            height: 70px;
+            background: #222;
+            border: 2px solid #fff;
+            color: #fff;
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 #000;
+        }
+
+        /* --- LEVEL 7: Precision (NEW) --- */
+        .prec-container {
+            width: 80%;
+            max-width: 600px;
+            height: 50px;
+            background: #222;
+            border: 4px solid #fff;
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .prec-target {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            background: var(--warn-color);
+            opacity: 0.8;
+            box-shadow: 0 0 15px var(--warn-color);
+        }
+        .prec-cursor {
+            position: absolute;
+            top: 0;
+            width: 6px;
+            height: 100%;
+            background: #fff;
+            box-shadow: 0 0 10px #fff;
+            z-index: 2;
+        }
+        
+        /* --- LEVEL 8: Math (NEW) --- */
+        .calc-eq {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #fff;
+            position: absolute;
+            top: 20%;
+            text-shadow: 4px 4px 0 #000;
+            pointer-events: none;
+        }
+        .calc-bubble {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--accent-color);
+            background: #000;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            position: absolute;
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--accent-color);
+            transition: transform 0.1s;
+        }
+        .calc-bubble:active { transform: scale(0.9); background: #fff; color: #000; }
+
+        /* --- LEVEL 9: Memory (NEW) --- */
+        .memo-display {
+            font-size: 8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            letter-spacing: 15px;
+            text-shadow: 0 0 20px var(--accent-color);
+        }
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .key-btn {
+            width: 90px;
+            height: 90px;
+            background: #222;
+            border: 2px solid #555;
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        .key-btn:active { background: #fff; color: #000; }
+
+
+        /* Flash */
+        #flash-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 50;
+            transition: opacity 0.1s;
+            mix-blend-mode: overlay;
+        }
+
+        /* Level Name Overlay */
+        #level-title-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            font-weight: 900;
+            color: rgba(255,255,255,0.1);
+            pointer-events: none;
+            white-space: nowrap;
+            text-transform: uppercase;
+            z-index: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="scanlines"></div>
+
+    <!-- UI -->
+    <div id="ui-layer">
+        <div id="level-indicator">LVL 01</div>
+        <div id="timer-text">8.00</div>
+    </div>
+    <div id="timer-bar-container"><div id="timer-bar"></div></div>
+
+    <!-- MAIN GAME AREA -->
+    <div id="game-area"></div>
+    <div id="level-title-overlay"></div>
+
+    <!-- FEEDBACK FLASH -->
+    <div id="flash-overlay"></div>
+
+    <!-- START MENU -->
+    <div id="start-screen" class="overlay">
+        <h1>You Have<br>10 Seconds</h1>
+        <h2 style="color: var(--danger-color); letter-spacing: 2px;">ULTRA HARDCORE</h2>
+        <p>Les niveaux sont impitoyables.<br>Le temps est contre toi.<br>Bonne chance.</p>
+        <button class="btn-main" onclick="Game.start()">LANCER</button>
+    </div>
+
+    <!-- GAME OVER MENU -->
+    <div id="game-over-screen" class="overlay hidden">
+        <h1 style="color: var(--danger-color)">ÉCHEC</h1>
+        <h2 id="death-reason" style="color: #fff">TROP LENT</h2>
+        <p>Niveau atteint: <span id="final-level" style="color:var(--accent-color); font-weight:bold; font-size:1.5rem">1</span></p>
+        <button class="btn-main" onclick="Game.restart()">RÉESSAYER</button>
+    </div>
+
+    <script>
+        // --- AUDIO SYSTEM ---
+        const AudioSys = {
+            ctx: null,
+            init: function() {
+                if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                if (this.ctx.state === 'suspended') this.ctx.resume();
+            },
+            play: function(freq, type, dur, vol=0.1) {
+                if (!this.ctx) return;
+                const o = this.ctx.createOscillator();
+                const g = this.ctx.createGain();
+                o.type = type;
+                o.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                g.gain.setValueAtTime(vol, this.ctx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + dur);
+                o.connect(g);
+                g.connect(this.ctx.destination);
+                o.start();
+                o.stop(this.ctx.currentTime + dur);
+            },
+            click: () => AudioSys.play(1000, 'square', 0.05, 0.05),
+            win: () => { AudioSys.play(600, 'square', 0.1); setTimeout(() => AudioSys.play(900, 'square', 0.1), 80); },
+            lose: () => { AudioSys.play(150, 'sawtooth', 0.4, 0.2); setTimeout(() => AudioSys.play(100, 'sawtooth', 0.4, 0.2), 150); }
+        };
+
+        // --- LEVELS ---
+        const Levels = [
+            {
+                name: "ATTRAPE !",
+                type: 'action',
+                setup: (container, diff, winCb, loseCb) => {
+                    const btn = document.createElement('div');
+                    btn.className = 'target-btn';
+                    const move = () => {
+                        const maxW = container.clientWidth - 60;
+                        const maxH = container.clientHeight - 60;
+                        btn.style.left = Math.max(10, Math.random() * maxW) + 'px';
+                        btn.style.top = Math.max(10, Math.random() * maxH) + 'px';
+                    };
+                    move();
+                    const interval = setInterval(move, Math.max(300, 500 - (diff * 50))); 
+                    btn.onpointerdown = (e) => { e.preventDefault(); clearInterval(interval); winCb(); };
+                    container.appendChild(btn);
+                    return interval;
+                },
+                cleanup: (i) => clearInterval(i)
+            },
+            {
+                name: "SPAM CLIC !",
+                type: 'action',
+                setup: (container, diff, winCb, loseCb) => {
+                    let count = 20 + (diff * 5); 
+                    const div = document.createElement('div');
+                    div.className = 'masher-container';
+                    div.innerHTML = `<div class="masher-count">${count}</div>`;
+                    container.appendChild(div);
+                    const txt = div.querySelector('.masher-count');
+                    const handler = (e) => {
+                        if(e.cancelable) e.preventDefault();
+                        count--;
+                        txt.innerText = count;
+                        AudioSys.click();
+                        if (count <= 0) {
+                            container.removeEventListener('pointerdown', handler);
+                            winCb();
+                        }
+                    };
+                    container.addEventListener('pointerdown', handler);
+                    return handler;
+                },
+                cleanup: () => {}
+            },
+            {
+                name: "SURVIVRE",
+                type: 'survival',
+                setup: (container, diff, winCb, loseCb) => {
+                    let playing = true;
+                    const player = document.createElement('div');
+                    player.className = 'player-cursor';
+                    container.appendChild(player);
+                    let px = container.clientWidth/2, py = container.clientHeight/2;
+                    player.style.left = px+'px'; player.style.top = py+'px';
+                    const move = (e) => {
+                        if(e.touches) { px = e.touches[0].clientX; py = e.touches[0].clientY; }
+                        else { px = e.clientX; py = e.clientY; }
+                        player.style.left = px+'px'; player.style.top = py+'px';
+                    };
+                    window.addEventListener('mousemove', move);
+                    window.addEventListener('touchmove', move, {passive:false});
+                    const hazards = [];
+                    const count = 12 + diff * 3;
+                    for(let i=0; i<count; i++) {
+                        const h = document.createElement('div');
+                        h.className = 'hazard';
+                        const size = 20 + Math.random()*30;
+                        h.style.width = size+'px'; h.style.height = size+'px';
+                        h.x = Math.random() * (container.clientWidth - size);
+                        h.y = Math.random() * -400; 
+                        h.speed = (5 + Math.random()*5) + diff;
+                        container.appendChild(h);
+                        hazards.push({el:h, size:size, speed:h.speed, x:h.x, y:h.y});
+                    }
+                    const loop = () => {
+                        if(!playing) return;
+                        hazards.forEach(h => {
+                            h.y += h.speed;
+                            if(h.y > container.clientHeight) { h.y = -50; h.x = Math.random()*(container.clientWidth-h.size); }
+                            h.el.style.transform = `translate(${h.x}px, ${h.y}px)`;
+                            const dx = px - (h.x + h.size/2);
+                            const dy = py - (h.y + h.size/2);
+                            if (dx*dx + dy*dy < (10 + h.size/2)**2) {
+                                playing = false;
+                                loseCb("TOUCHÉ !");
+                            }
+                        });
+                        requestAnimationFrame(loop);
+                    };
+                    requestAnimationFrame(loop);
+                    return { move, stop: () => playing=false };
+                },
+                cleanup: (d) => { d.stop(); window.removeEventListener('mousemove', d.move); window.removeEventListener('touchmove', d.move); }
+            },
+            {
+                name: "INTRUS",
+                type: 'action',
+                setup: (container, diff, winCb, loseCb) => {
+                    const grid = document.createElement('div');
+                    grid.className = 'grid-container';
+                    const cols = Math.floor(container.clientWidth / 60);
+                    grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+                    const chars = ['X','Y','K','H','N','M','W'];
+                    const main = chars[0], odd = chars[1];
+                    const total = Math.min(40, 20 + diff*5);
+                    const oddIdx = Math.floor(Math.random()*total);
+                    for(let i=0; i<total; i++) {
+                        const d = document.createElement('div');
+                        d.className = 'grid-item';
+                        if(i === oddIdx) {
+                            d.innerText = odd;
+                            d.style.color = '#fff';
+                            d.onpointerdown = (e) => { e.stopPropagation(); winCb(); };
+                        } else {
+                            d.innerText = main;
+                            d.style.color = '#666';
+                            d.onpointerdown = () => { 
+                                AudioSys.lose(); 
+                                d.style.background = '#300'; 
+                                Game.timeLeft -= 2; 
+                            };
+                        }
+                        grid.appendChild(d);
+                    }
+                    container.appendChild(grid);
+                },
+                cleanup: () => {}
+            },
+            {
+                name: "CHARGE !",
+                type: 'action',
+                setup: (container, diff, winCb, loseCb) => {
+                    const btn = document.createElement('div');
+                    btn.className = 'hold-btn';
+                    btn.innerHTML = `<div class="hold-fill"></div><div class="hold-text">HOLD</div>`;
+                    container.appendChild(btn);
+                    let prog = 0, holding = false;
+                    const fill = btn.querySelector('.hold-fill');
+                    const down = (e) => { e.preventDefault(); holding = true; AudioSys.click(); };
+                    const up = () => holding = false;
+                    btn.addEventListener('pointerdown', down);
+                    window.addEventListener('pointerup', up);
+                    const loop = setInterval(() => {
+                        if(holding) prog += 2.5; 
+                        else prog -= 4; 
+                        if(prog<0) prog=0;
+                        if(prog>=100) { clearInterval(loop); winCb(); }
+                        fill.style.height = prog+'%';
+                        if(prog>0) btn.style.transform = `translate(${Math.random()*4-2}px, ${Math.random()*4-2}px)`;
+                    }, 30);
+                    return { loop, up };
+                },
+                cleanup: (d) => { clearInterval(d.loop); window.removeEventListener('pointerup', d.up); }
+            },
+            {
+                name: "ORDRE (SHUFFLE)",
+                type: 'action',
+                setup: (container, diff, winCb, loseCb) => {
+                    let next = 1, max = 5;
+                    const btns = [];
+                    const placeBtn = (b) => {
+                        b.style.left = Math.random()*(container.clientWidth-80)+'px';
+                        b.style.top = Math.random()*(container.clientHeight-140) + 60 +'px';
+                    };
+                    for(let i=1; i<=max; i++) {
+                        const b = document.createElement('div');
+                        b.className = 'seq-btn';
+                        b.innerText = i;
+                        placeBtn(b);
+                        b.onpointerdown = (e) => {
+                            e.preventDefault();
+                            if(parseInt(b.innerText) === next) {
+                                AudioSys.click();
+                                next++;
+                                if(next > max) winCb();
+                                else btns.forEach(btn => placeBtn(btn));
+                                b.style.opacity = 0.5;
+                                b.style.pointerEvents = 'none';
+                            } else {
+                                loseCb("MAUVAIS ORDRE");
+                            }
+                        };
+                        btns.push(b);
+                        container.appendChild(b);
+                    }
+                    return null;
+                },
+                cleanup: () => {}
+            },
+            // --- NEW LEVELS ---
+            {
+                name: "PRÉCISION !",
+                type: 'action',
+                setup: (container, diff, winCb, loseCb) => {
+                    const div = document.createElement('div');
+                    div.className = 'prec-container';
+                    // Zone cible aléatoire mais centrée un peu
+                    const targetW = 15;
+                    const targetLeft = 20 + Math.random() * 60;
+                    div.innerHTML = `
+                        <div class="prec-target" style="left:${targetLeft}%; width:${targetW}%"></div>
+                        <div class="prec-cursor" style="left:0%"></div>
+                    `;
+                    container.appendChild(div);
+                    
+                    const cursor = div.querySelector('.prec-cursor');
+                    let pos = 0;
+                    let speed = 2 + (diff * 0.5); // Vitesse augmente
+                    let dir = 1;
+                    let stopped = false;
+
+                    const loop = setInterval(() => {
+                        if(stopped) return;
+                        pos += speed * dir;
+                        if(pos > 100 || pos < 0) dir *= -1;
+                        cursor.style.left = pos + '%';
+                    }, 16);
+
+                    const check = (e) => {
+                        if(e) e.preventDefault();
+                        if(stopped) return;
+                        stopped = true;
+                        clearInterval(loop);
+                        
+                        if(pos >= targetLeft && pos <= targetLeft + targetW) {
+                            cursor.style.background = "var(--accent-color)";
+                            cursor.style.boxShadow = "0 0 20px var(--accent-color)";
+                            winCb();
+                        } else {
+                            cursor.style.background = "var(--danger-color)";
+                            loseCb("RATÉ !");
+                        }
+                    };
+
+                    container.onpointerdown = check;
+                    return { loop, check };
+                },
+                cleanup: (d) => { clearInterval(d.loop); container.onpointerdown = null; }
+            },
+            {
+                name: "CALCUL VITE !",
+                type: 'action',
+                setup: (container, diff, winCb, loseCb) => {
+                    // Génération équation simple
+                    const a = Math.floor(Math.random() * 10) + 1;
+                    const b = Math.floor(Math.random() * 10) + 1;
+                    const isPlus = Math.random() > 0.5;
+                    const res = isPlus ? a + b : a - b;
+                    
+                    const eq = document.createElement('div');
+                    eq.className = 'calc-eq';
+                    eq.innerText = `${a} ${isPlus ? '+' : '-'} ${b} = ?`;
+                    container.appendChild(eq);
+
+                    // Bulles réponses
+                    const bubbles = [];
+                    const answers = [res];
+                    while(answers.length < 5) {
+                        let wrong = res + Math.floor(Math.random() * 10) - 5;
+                        if(wrong !== res && !answers.includes(wrong)) answers.push(wrong);
+                    }
+                    // Shuffle
+                    answers.sort(() => Math.random() - 0.5);
+
+                    answers.forEach(ans => {
+                        const b = document.createElement('div');
+                        b.className = 'calc-bubble';
+                        b.innerText = ans;
+                        
+                        // Physics data
+                        b.x = Math.random() * (container.clientWidth - 80);
+                        b.y = Math.random() * (container.clientHeight - 80);
+                        b.vx = (Math.random() - 0.5) * (5 + diff);
+                        b.vy = (Math.random() - 0.5) * (5 + diff);
+                        
+                        b.onpointerdown = (e) => {
+                            e.preventDefault();
+                            e.stopPropagation(); // Stop propagation to avoid container clicks
+                            if(ans === res) winCb();
+                            else loseCb("FAUX !");
+                        };
+
+                        container.appendChild(b);
+                        bubbles.push(b);
+                    });
+
+                    const loop = setInterval(() => {
+                        const maxW = container.clientWidth - 80;
+                        const maxH = container.clientHeight - 80;
+                        bubbles.forEach(b => {
+                            b.x += b.vx;
+                            b.y += b.vy;
+                            if(b.x < 0 || b.x > maxW) b.vx *= -1;
+                            if(b.y < 0 || b.y > maxH) b.vy *= -1;
+                            b.style.left = b.x + 'px';
+                            b.style.top = b.y + 'px';
+                        });
+                    }, 20);
+
+                    return loop;
+                },
+                cleanup: (loop) => clearInterval(loop)
+            },
+            {
+                name: "MÉMOIRE FLASH",
+                type: 'action',
+                setup: (container, diff, winCb, loseCb) => {
+                    // Générer code
+                    const code = Math.floor(Math.random() * 900) + 100; // 100-999
+                    const codeStr = code.toString();
+                    
+                    const display = document.createElement('div');
+                    display.className = 'memo-display';
+                    display.innerText = codeStr;
+                    container.appendChild(display);
+
+                    let input = "";
+
+                    // Cacher après 0.5s - 1s (selon difficulté)
+                    const hideTime = Math.max(400, 1000 - diff * 100);
+                    
+                    const timer = setTimeout(() => {
+                        display.style.display = 'none';
+                        
+                        // Show Keypad
+                        const pad = document.createElement('div');
+                        pad.className = 'keypad';
+                        for(let i=1; i<=9; i++) {
+                            const k = document.createElement('div');
+                            k.className = 'key-btn';
+                            k.innerText = i;
+                            k.onpointerdown = (e) => {
+                                e.preventDefault();
+                                AudioSys.click();
+                                input += i;
+                                
+                                // Check progressive
+                                if(input.length === codeStr.length) {
+                                    if(input === codeStr) winCb();
+                                    else loseCb("MAUVAIS CODE");
+                                } else if(input[input.length-1] !== codeStr[input.length-1]) {
+                                    // Hardcore: fail immediately on wrong digit?
+                                    // Let's be slightly nice, fail at end or immediately?
+                                    // Hardcore = fail immediately
+                                    loseCb("MAUVAIS CHIFFRE");
+                                }
+                            };
+                            pad.appendChild(k);
+                        }
+                        container.appendChild(pad);
+
+                    }, hideTime);
+
+                    return timer;
+                },
+                cleanup: (t) => clearTimeout(t)
+            }
+        ];
+
+        // --- ENGINE ---
+        const Game = {
+            lvl: 0,
+            diff: 0,
+            timeLeft: 10,
+            timerId: null,
+            active: false,
+            cleaner: null,
+            
+            els: {
+                area: document.getElementById('game-area'),
+                bar: document.getElementById('timer-bar'),
+                txt: document.getElementById('timer-text'),
+                ind: document.getElementById('level-indicator'),
+                start: document.getElementById('start-screen'),
+                over: document.getElementById('game-over-screen'),
+                flash: document.getElementById('flash-overlay'),
+                reason: document.getElementById('death-reason'),
+                final: document.getElementById('final-level'),
+                title: document.getElementById('level-title-overlay')
+            },
+
+            start: function() {
+                AudioSys.init();
+                this.els.start.classList.add('hidden');
+                this.els.over.classList.add('hidden');
+                this.lvl = 0;
+                this.diff = 0;
+                this.playLevel();
+            },
+
+            restart: function() {
+                document.body.classList.remove('shake-anim');
+                this.start();
+            },
+
+            playLevel: function() {
+                this.active = true;
+                const def = Levels[this.lvl % Levels.length];
+                
+                // Temps de base très court (8s) qui diminue légèrement
+                const baseTime = Math.max(5, 8.00 - (this.diff * 0.2)); 
+                this.timeLeft = baseTime;
+                
+                this.els.area.innerHTML = '';
+                this.els.ind.innerText = `LVL ${this.lvl+1}`;
+                this.els.title.innerText = def.name;
+                
+                this.diff = Math.floor(this.lvl / Levels.length);
+                
+                this.cleaner = def.setup(
+                    this.els.area, 
+                    this.diff, 
+                    () => this.win(), 
+                    (r) => this.fail(r)
+                );
+
+                const startT = performance.now();
+                this.loop(startT, baseTime, def.type);
+            },
+
+            loop: function(startT, totalT, type) {
+                if(!this.active) return;
+                const now = performance.now();
+                this.timeLeft = totalT - (now - startT)/1000;
+                
+                // UI
+                this.els.txt.innerText = Math.max(0, this.timeLeft).toFixed(2);
+                this.els.bar.style.width = (this.timeLeft/totalT*100)+'%';
+                
+                // Win/Loss Condition
+                if(this.timeLeft <= 0) {
+                    if(type === 'survival') this.win(); // SURVIVAL GAGNE A 0
+                    else this.fail("TROP LENT");        // ACTION PERD A 0
+                } else {
+                    this.timerId = requestAnimationFrame(() => this.loop(startT, totalT, type));
+                }
+            },
+
+            win: function() {
+                if(!this.active) return;
+                this.active = false;
+                cancelAnimationFrame(this.timerId);
+                
+                const def = Levels[this.lvl % Levels.length];
+                if(def.cleanup) def.cleanup(this.cleaner);
+                
+                AudioSys.win();
+                this.els.flash.style.opacity = 0.8;
+                setTimeout(() => this.els.flash.style.opacity = 0, 100);
+                
+                setTimeout(() => {
+                    this.lvl++;
+                    this.playLevel();
+                }, 400);
+            },
+
+            fail: function(reason) {
+                if(!this.active) return;
+                this.active = false;
+                cancelAnimationFrame(this.timerId);
+                
+                const def = Levels[this.lvl % Levels.length];
+                if(def.cleanup) def.cleanup(this.cleaner);
+                
+                AudioSys.lose();
+                document.body.classList.add('shake-anim');
+                this.els.reason.innerText = reason;
+                this.els.final.innerText = this.lvl + 1;
+                this.els.over.classList.remove('hidden');
+            }
+        };
+    </script>
+</body>
+</html>
