@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>You Have 10 Seconds: ULTRA HARDCORE</title>
+    <title>You Have 10 Seconds: 15 LEVELS</title>
     <style>
         :root {
             --bg-color: #050505;
             --accent-color: #0f0; 
             --danger-color: #f00;
             --warn-color: #ff0;
+            --info-color: #0ff;
             --text-color: #fff;
             --font-main: 'Courier New', Courier, monospace;
         }
@@ -45,8 +46,8 @@
                 to bottom,
                 rgba(255,255,255,0),
                 rgba(255,255,255,0) 50%,
-                rgba(0,0,0,0.2) 50%,
-                rgba(0,0,0,0.2)
+                rgba(0,0,0,0.1) 50%,
+                rgba(0,0,0,0.1)
             );
             background-size: 100% 4px;
             pointer-events: none;
@@ -64,7 +65,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 0 20px;
-            z-index: 10;
+            z-index: 90;
             pointer-events: none;
             text-shadow: 0 0 5px var(--accent-color);
             font-weight: bold;
@@ -78,7 +79,7 @@
             width: 100%;
             height: 6px;
             background: #222;
-            z-index: 9;
+            z-index: 89;
         }
 
         #timer-bar {
@@ -100,6 +101,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            z-index: 10;
         }
 
         /* --- ANIMATIONS --- */
@@ -133,7 +135,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            z-index: 20;
+            z-index: 200;
             transition: opacity 0.3s;
         }
 
@@ -143,7 +145,7 @@
         }
 
         h1 {
-            font-size: 3.5rem;
+            font-size: 3rem;
             margin: 0;
             text-transform: uppercase;
             letter-spacing: 5px;
@@ -154,7 +156,7 @@
         }
 
         h2 {
-            font-size: 2rem;
+            font-size: 1.8rem;
             color: var(--danger-color);
             margin: 1rem 0 2rem 0;
             text-shadow: 0 0 10px var(--danger-color);
@@ -167,6 +169,7 @@
             text-align: center;
             max-width: 600px;
             line-height: 1.5;
+            padding: 0 20px;
         }
 
         button.btn-main {
@@ -182,6 +185,7 @@
             transition: all 0.1s;
             font-family: var(--font-main);
             box-shadow: 5px 5px 0 var(--danger-color);
+            margin-bottom: 10px;
         }
 
         button.btn-main:hover {
@@ -195,10 +199,12 @@
             box-shadow: 0px 0px 0 var(--danger-color);
         }
 
-        /* --- LEVEL 1: Target --- */
+        /* --- LEVEL ELEMENTS --- */
+
+        /* Target */
         .target-btn {
-            width: 50px;
-            height: 50px;
+            width: 60px;
+            height: 60px;
             background: transparent;
             border: 4px solid var(--accent-color);
             border-radius: 50%;
@@ -208,7 +214,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 5;
+            z-index: 20;
         }
         .target-btn::after {
             content: '';
@@ -218,7 +224,7 @@
             border-radius: 50%;
         }
 
-        /* --- LEVEL 2: Masher --- */
+        /* Masher */
         .masher-container {
             display: flex;
             flex-direction: column;
@@ -234,31 +240,33 @@
             text-shadow: 4px 4px 0 var(--danger-color);
         }
 
-        /* --- LEVEL 3: Dodger --- */
+        /* Survival */
         .player-cursor {
-            width: 20px;
-            height: 20px;
+            width: 24px;
+            height: 24px;
             background: #fff;
             border-radius: 50%;
             position: absolute;
             transform: translate(-50%, -50%);
             pointer-events: none;
-            z-index: 20;
+            z-index: 50;
             box-shadow: 0 0 15px #fff;
+            border: 2px solid #000;
         }
         .hazard {
             position: absolute;
             background-color: var(--danger-color);
             box-shadow: 0 0 8px var(--danger-color);
-            border-radius: 2px;
+            border: 1px solid rgba(255,255,255,0.3);
+            z-index: 40;
         }
 
-        /* --- LEVEL 4: Grid --- */
+        /* Grid */
         .grid-container {
             display: grid;
-            gap: 10px;
+            gap: 5px;
             padding: 10px;
-            max-width: 900px;
+            max-width: 95vw;
         }
         .grid-item {
             background-color: #222;
@@ -267,16 +275,17 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 2rem;
+            font-size: 1.5rem;
             font-weight: bold;
             transition: transform 0.05s;
+            user-select: none;
         }
         .grid-item:active { background: #fff; color: #000; }
 
-        /* --- LEVEL 5: Hold --- */
+        /* Hold */
         .hold-btn {
-            width: 160px;
-            height: 160px;
+            width: 180px;
+            height: 180px;
             border: 8px solid #444;
             border-radius: 50%;
             display: flex;
@@ -299,20 +308,20 @@
         .hold-text {
             position: relative;
             z-index: 2;
-            font-size: 1.8rem;
+            font-size: 2rem;
             font-weight: 900;
             color: #fff;
             mix-blend-mode: exclusion;
         }
 
-        /* --- LEVEL 6: Sequence --- */
+        /* Sequence */
         .seq-btn {
-            width: 70px;
-            height: 70px;
+            width: 60px;
+            height: 60px;
             background: #222;
             border: 2px solid #fff;
             color: #fff;
-            font-size: 2rem;
+            font-size: 1.8rem;
             font-weight: bold;
             display: flex;
             justify-content: center;
@@ -322,16 +331,17 @@
             box-shadow: 4px 4px 0 #000;
         }
 
-        /* --- LEVEL 7: Precision (NEW) --- */
+        /* Precision */
         .prec-container {
-            width: 80%;
+            width: 90%;
             max-width: 600px;
-            height: 50px;
+            height: 60px;
             background: #222;
             border: 4px solid #fff;
             position: relative;
             border-radius: 4px;
             overflow: hidden;
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
         }
         .prec-target {
             position: absolute;
@@ -344,26 +354,28 @@
         .prec-cursor {
             position: absolute;
             top: 0;
-            width: 6px;
+            width: 8px;
             height: 100%;
             background: #fff;
             box-shadow: 0 0 10px #fff;
             z-index: 2;
         }
         
-        /* --- LEVEL 8: Math (NEW) --- */
+        /* Math */
         .calc-eq {
-            font-size: 5rem;
+            font-size: 4rem;
             font-weight: bold;
             color: #fff;
             position: absolute;
-            top: 20%;
+            top: 15%;
             text-shadow: 4px 4px 0 #000;
             pointer-events: none;
+            width: 100%;
+            text-align: center;
         }
         .calc-bubble {
-            width: 80px;
-            height: 80px;
+            width: 70px;
+            height: 70px;
             border-radius: 50%;
             border: 3px solid var(--accent-color);
             background: #000;
@@ -371,35 +383,37 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 2rem;
+            font-size: 1.8rem;
             font-weight: bold;
             position: absolute;
             cursor: pointer;
             box-shadow: 0 0 10px var(--accent-color);
-            transition: transform 0.1s;
+            z-index: 30;
         }
         .calc-bubble:active { transform: scale(0.9); background: #fff; color: #000; }
 
-        /* --- LEVEL 9: Memory (NEW) --- */
+        /* Memory */
         .memo-display {
-            font-size: 8rem;
+            font-size: 6rem;
             font-weight: bold;
             color: var(--accent-color);
-            letter-spacing: 15px;
+            letter-spacing: 10px;
             text-shadow: 0 0 20px var(--accent-color);
+            text-align: center;
         }
         .keypad {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
+            gap: 10px;
+            margin-top: 20px;
         }
         .key-btn {
-            width: 90px;
-            height: 90px;
+            width: 80px;
+            height: 80px;
             background: #222;
             border: 2px solid #555;
             color: #fff;
-            font-size: 2.5rem;
+            font-size: 2rem;
             font-weight: bold;
             display: flex;
             justify-content: center;
@@ -408,6 +422,98 @@
         }
         .key-btn:active { background: #fff; color: #000; }
 
+        /* Labyrinth */
+        .maze-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .maze-path {
+            fill: none;
+            stroke: #333;
+            stroke-width: 40;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .maze-start, .maze-end {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            z-index: 10;
+        }
+        .maze-start { background: var(--accent-color); color: #000; box-shadow: 0 0 15px var(--accent-color); }
+        .maze-end { background: var(--warn-color); color: #000; box-shadow: 0 0 15px var(--warn-color); }
+
+        /* Colors (Stroop) */
+        .color-word {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0 #000;
+        }
+        .color-options {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .color-btn {
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            background: #222;
+            border: 2px solid #555;
+            color: #fff;
+            cursor: pointer;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        /* Reaction */
+        .reaction-bg {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        /* Counting */
+        .count-obj {
+            position: absolute;
+            font-size: 2rem;
+        }
+
+        /* Boss */
+        .boss-core {
+            width: 80px;
+            height: 80px;
+            background: var(--danger-color);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            box-shadow: 0 0 30px var(--danger-color);
+            z-index: 5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 2rem;
+        }
 
         /* Flash */
         #flash-overlay {
@@ -419,7 +525,7 @@
             background: #fff;
             opacity: 0;
             pointer-events: none;
-            z-index: 50;
+            z-index: 150;
             transition: opacity 0.1s;
             mix-blend-mode: overlay;
         }
@@ -437,6 +543,7 @@
             white-space: nowrap;
             text-transform: uppercase;
             z-index: 1;
+            text-align: center;
         }
 
     </style>
@@ -448,7 +555,7 @@
     <!-- UI -->
     <div id="ui-layer">
         <div id="level-indicator">LVL 01</div>
-        <div id="timer-text">8.00</div>
+        <div id="timer-text">10.00</div>
     </div>
     <div id="timer-bar-container"><div id="timer-bar"></div></div>
 
@@ -462,7 +569,7 @@
     <!-- START MENU -->
     <div id="start-screen" class="overlay">
         <h1>You Have<br>10 Seconds</h1>
-        <h2 style="color: var(--danger-color); letter-spacing: 2px;">ULTRA HARDCORE</h2>
+        <h2 style="color: var(--danger-color); letter-spacing: 2px;">15 DÉFIS EXTRÊMES</h2>
         <p>Les niveaux sont impitoyables.<br>Le temps est contre toi.<br>Bonne chance.</p>
         <button class="btn-main" onclick="Game.start()">LANCER</button>
     </div>
@@ -471,8 +578,15 @@
     <div id="game-over-screen" class="overlay hidden">
         <h1 style="color: var(--danger-color)">ÉCHEC</h1>
         <h2 id="death-reason" style="color: #fff">TROP LENT</h2>
-        <p>Niveau atteint: <span id="final-level" style="color:var(--accent-color); font-weight:bold; font-size:1.5rem">1</span></p>
+        <p>Niveau atteint: <span id="final-level" style="color:var(--accent-color); font-weight:bold; font-size:1.5rem">1</span> / 15</p>
         <button class="btn-main" onclick="Game.restart()">RÉESSAYER</button>
+    </div>
+
+    <!-- WIN SCREEN -->
+    <div id="win-screen" class="overlay hidden">
+        <h1 style="color: var(--accent-color)">VICTOIRE</h1>
+        <p>Tu as survécu aux 15 niveaux.<br>Tu es une machine.</p>
+        <button class="btn-main" onclick="Game.start()">REJOUER</button>
     </div>
 
     <script>
@@ -501,8 +615,13 @@
             lose: () => { AudioSys.play(150, 'sawtooth', 0.4, 0.2); setTimeout(() => AudioSys.play(100, 'sawtooth', 0.4, 0.2), 150); }
         };
 
+        // --- UTILS ---
+        const Rand = (min, max) => Math.random() * (max - min) + min;
+        const RandInt = (min, max) => Math.floor(Rand(min, max));
+
         // --- LEVELS ---
         const Levels = [
+            // LEVEL 1: Target
             {
                 name: "ATTRAPE !",
                 type: 'action',
@@ -512,27 +631,109 @@
                     const move = () => {
                         const maxW = container.clientWidth - 60;
                         const maxH = container.clientHeight - 60;
-                        btn.style.left = Math.max(10, Math.random() * maxW) + 'px';
-                        btn.style.top = Math.max(10, Math.random() * maxH) + 'px';
+                        btn.style.left = Math.max(0, Rand(0, maxW)) + 'px';
+                        btn.style.top = Math.max(0, Rand(0, maxH)) + 'px';
                     };
                     move();
-                    const interval = setInterval(move, Math.max(300, 500 - (diff * 50))); 
+                    const speed = Math.max(300, 500 - (diff * 30));
+                    const interval = setInterval(move, speed); 
                     btn.onpointerdown = (e) => { e.preventDefault(); clearInterval(interval); winCb(); };
                     container.appendChild(btn);
-                    return interval;
+                    return { interval, btn }; // Return object for cleanup
                 },
-                cleanup: (i) => clearInterval(i)
+                cleanup: (obj) => { 
+                    clearInterval(obj.interval); 
+                    if(obj.btn) obj.btn.onpointerdown = null; 
+                }
             },
+            // LEVEL 2: Survival (CORRIGÉ: Apparition)
             {
-                name: "SPAM CLIC !",
+                name: "ESQUIVE (ROUGE = DANGER)",
+                type: 'survival',
+                setup: (container, diff, winCb, loseCb) => {
+                    let playing = true;
+                    const player = document.createElement('div');
+                    player.className = 'player-cursor';
+                    container.appendChild(player);
+                    
+                    let px = container.clientWidth/2, py = container.clientHeight/2;
+                    player.style.left = px+'px'; player.style.top = py+'px';
+                    
+                    const move = (e) => {
+                        if(e.touches) { px = e.touches[0].clientX; py = e.touches[0].clientY; }
+                        else { px = e.clientX; py = e.clientY; }
+                        // Clamp
+                        px = Math.max(0, Math.min(container.clientWidth, px));
+                        py = Math.max(0, Math.min(container.clientHeight, py));
+                        player.style.left = px+'px'; player.style.top = py+'px';
+                    };
+                    
+                    window.addEventListener('mousemove', move);
+                    window.addEventListener('touchmove', move, {passive:false});
+                    
+                    const hazards = [];
+                    const count = 15 + diff * 2;
+                    
+                    for(let i=0; i<count; i++) {
+                        const h = document.createElement('div');
+                        h.className = 'hazard';
+                        const size = Rand(20, 50);
+                        h.style.width = size+'px'; h.style.height = size+'px';
+                        
+                        // FIX: Spawn logic to ensure some are on screen immediately but above player
+                        h.x = Rand(0, container.clientWidth - size);
+                        // Start some higher up (-600), some just above (-50)
+                        h.y = Rand(-800, -50); 
+                        h.speed = Rand(4, 8) + (diff * 0.5);
+                        
+                        container.appendChild(h);
+                        hazards.push({el:h, size:size, speed:h.speed, x:h.x, y:h.y});
+                    }
+                    
+                    const loop = requestAnimationFrame(function anim() {
+                        if(!playing) return;
+                        hazards.forEach(h => {
+                            h.y += h.speed;
+                            // Reset if too low
+                            if(h.y > container.clientHeight) { 
+                                h.y = -50; 
+                                h.x = Rand(0, container.clientWidth-h.size); 
+                                h.speed = Rand(5, 9) + (diff*0.5);
+                            }
+                            h.el.style.transform = `translate(${h.x}px, ${h.y}px)`;
+                            
+                            // Collision
+                            const dx = px - (h.x + h.size/2);
+                            const dy = py - (h.y + h.size/2);
+                            const dist = Math.sqrt(dx*dx + dy*dy);
+                            if (dist < (12 + h.size/2)) { // 12 is player radius
+                                playing = false;
+                                loseCb("TOUCHÉ !");
+                            }
+                        });
+                        if(playing) requestAnimationFrame(anim);
+                    });
+                    
+                    return { move, stop: () => playing=false };
+                },
+                cleanup: (d) => { 
+                    d.stop(); 
+                    window.removeEventListener('mousemove', d.move); 
+                    window.removeEventListener('touchmove', d.move); 
+                }
+            },
+            // LEVEL 3: Spam
+            {
+                name: "SPAMME LE BOUTON !",
                 type: 'action',
                 setup: (container, diff, winCb, loseCb) => {
-                    let count = 20 + (diff * 5); 
+                    let count = 15 + (diff * 4); 
                     const div = document.createElement('div');
                     div.className = 'masher-container';
                     div.innerHTML = `<div class="masher-count">${count}</div>`;
                     container.appendChild(div);
                     const txt = div.querySelector('.masher-count');
+                    
                     const handler = (e) => {
                         if(e.cancelable) e.preventDefault();
                         count--;
@@ -546,128 +747,116 @@
                     container.addEventListener('pointerdown', handler);
                     return handler;
                 },
-                cleanup: () => {}
+                cleanup: (h) => {
+                    const c = document.getElementById('game-area');
+                    if(c) c.removeEventListener('pointerdown', h);
+                }
             },
+            // LEVEL 4: Grid
             {
-                name: "SURVIVRE",
-                type: 'survival',
-                setup: (container, diff, winCb, loseCb) => {
-                    let playing = true;
-                    const player = document.createElement('div');
-                    player.className = 'player-cursor';
-                    container.appendChild(player);
-                    let px = container.clientWidth/2, py = container.clientHeight/2;
-                    player.style.left = px+'px'; player.style.top = py+'px';
-                    const move = (e) => {
-                        if(e.touches) { px = e.touches[0].clientX; py = e.touches[0].clientY; }
-                        else { px = e.clientX; py = e.clientY; }
-                        player.style.left = px+'px'; player.style.top = py+'px';
-                    };
-                    window.addEventListener('mousemove', move);
-                    window.addEventListener('touchmove', move, {passive:false});
-                    const hazards = [];
-                    const count = 12 + diff * 3;
-                    for(let i=0; i<count; i++) {
-                        const h = document.createElement('div');
-                        h.className = 'hazard';
-                        const size = 20 + Math.random()*30;
-                        h.style.width = size+'px'; h.style.height = size+'px';
-                        h.x = Math.random() * (container.clientWidth - size);
-                        h.y = Math.random() * -400; 
-                        h.speed = (5 + Math.random()*5) + diff;
-                        container.appendChild(h);
-                        hazards.push({el:h, size:size, speed:h.speed, x:h.x, y:h.y});
-                    }
-                    const loop = () => {
-                        if(!playing) return;
-                        hazards.forEach(h => {
-                            h.y += h.speed;
-                            if(h.y > container.clientHeight) { h.y = -50; h.x = Math.random()*(container.clientWidth-h.size); }
-                            h.el.style.transform = `translate(${h.x}px, ${h.y}px)`;
-                            const dx = px - (h.x + h.size/2);
-                            const dy = py - (h.y + h.size/2);
-                            if (dx*dx + dy*dy < (10 + h.size/2)**2) {
-                                playing = false;
-                                loseCb("TOUCHÉ !");
-                            }
-                        });
-                        requestAnimationFrame(loop);
-                    };
-                    requestAnimationFrame(loop);
-                    return { move, stop: () => playing=false };
-                },
-                cleanup: (d) => { d.stop(); window.removeEventListener('mousemove', d.move); window.removeEventListener('touchmove', d.move); }
-            },
-            {
-                name: "INTRUS",
+                name: "TROUVE L'INTRUS",
                 type: 'action',
                 setup: (container, diff, winCb, loseCb) => {
                     const grid = document.createElement('div');
                     grid.className = 'grid-container';
                     const cols = Math.floor(container.clientWidth / 60);
                     grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
-                    const chars = ['X','Y','K','H','N','M','W'];
-                    const main = chars[0], odd = chars[1];
-                    const total = Math.min(40, 20 + diff*5);
-                    const oddIdx = Math.floor(Math.random()*total);
+                    
+                    const sets = [
+                        ['O','0'], ['E','F'], ['6','9'], ['B','8'], ['X','Y'], ['M','N']
+                    ];
+                    const set = sets[RandInt(0, sets.length)];
+                    const main = set[0], odd = set[1];
+                    
+                    const total = Math.min(50, 25 + diff*5);
+                    const oddIdx = RandInt(0, total);
+                    let active = true;
+
                     for(let i=0; i<total; i++) {
                         const d = document.createElement('div');
                         d.className = 'grid-item';
                         if(i === oddIdx) {
                             d.innerText = odd;
                             d.style.color = '#fff';
-                            d.onpointerdown = (e) => { e.stopPropagation(); winCb(); };
+                            d.onpointerdown = (e) => { 
+                                e.stopPropagation(); 
+                                if(active) { active = false; winCb(); }
+                            };
                         } else {
                             d.innerText = main;
-                            d.style.color = '#666';
+                            d.style.color = '#777';
                             d.onpointerdown = () => { 
+                                if(!active) return;
                                 AudioSys.lose(); 
-                                d.style.background = '#300'; 
-                                Game.timeLeft -= 2; 
+                                d.style.background = '#500'; 
+                                Game.penalty(2);
                             };
                         }
                         grid.appendChild(d);
                     }
                     container.appendChild(grid);
+                    return { active: true };
                 },
-                cleanup: () => {}
+                cleanup: (o) => { o.active = false; }
             },
+            // LEVEL 5: Hold
             {
-                name: "CHARGE !",
+                name: "MAINTIENS CHARGÉ !",
                 type: 'action',
                 setup: (container, diff, winCb, loseCb) => {
                     const btn = document.createElement('div');
                     btn.className = 'hold-btn';
                     btn.innerHTML = `<div class="hold-fill"></div><div class="hold-text">HOLD</div>`;
                     container.appendChild(btn);
-                    let prog = 0, holding = false;
+                    let prog = 0, holding = false, finished = false;
                     const fill = btn.querySelector('.hold-fill');
+                    
                     const down = (e) => { e.preventDefault(); holding = true; AudioSys.click(); };
                     const up = () => holding = false;
+                    
                     btn.addEventListener('pointerdown', down);
                     window.addEventListener('pointerup', up);
+                    window.addEventListener('touchend', up);
+                    
                     const loop = setInterval(() => {
-                        if(holding) prog += 2.5; 
-                        else prog -= 4; 
+                        if(finished) return;
+                        if(holding) prog += 2.0; 
+                        else prog -= 3.0; 
                         if(prog<0) prog=0;
-                        if(prog>=100) { clearInterval(loop); winCb(); }
+                        if(prog>=100) { 
+                            finished = true;
+                            clearInterval(loop); 
+                            winCb(); 
+                        }
                         fill.style.height = prog+'%';
-                        if(prog>0) btn.style.transform = `translate(${Math.random()*4-2}px, ${Math.random()*4-2}px)`;
-                    }, 30);
-                    return { loop, up };
+                        if(prog>0 && holding) btn.style.transform = `translate(${Rand(-2,2)}px, ${Rand(-2,2)}px)`;
+                        else btn.style.transform = 'none';
+                    }, 16);
+                    
+                    return { loop, up, down, btn };
                 },
-                cleanup: (d) => { clearInterval(d.loop); window.removeEventListener('pointerup', d.up); }
+                cleanup: (d) => { 
+                    clearInterval(d.loop); 
+                    window.removeEventListener('pointerup', d.up);
+                    window.removeEventListener('touchend', d.up);
+                    if(d.btn) d.btn.removeEventListener('pointerdown', d.down);
+                }
             },
+            // LEVEL 6: Order
             {
-                name: "ORDRE (SHUFFLE)",
+                name: "DANS L'ORDRE !",
                 type: 'action',
                 setup: (container, diff, winCb, loseCb) => {
-                    let next = 1, max = 5;
+                    let next = 1;
+                    const max = 4 + Math.floor(diff/2);
                     const btns = [];
+                    
                     const placeBtn = (b) => {
-                        b.style.left = Math.random()*(container.clientWidth-80)+'px';
-                        b.style.top = Math.random()*(container.clientHeight-140) + 60 +'px';
+                        const s = 60;
+                        b.style.left = Rand(0, container.clientWidth - s) + 'px';
+                        b.style.top = Rand(0, container.clientHeight - s) + 'px';
                     };
+                    
                     for(let i=1; i<=max; i++) {
                         const b = document.createElement('div');
                         b.className = 'seq-btn';
@@ -675,13 +864,13 @@
                         placeBtn(b);
                         b.onpointerdown = (e) => {
                             e.preventDefault();
+                            e.stopPropagation();
                             if(parseInt(b.innerText) === next) {
                                 AudioSys.click();
                                 next++;
-                                if(next > max) winCb();
-                                else btns.forEach(btn => placeBtn(btn));
-                                b.style.opacity = 0.5;
+                                b.style.opacity = 0;
                                 b.style.pointerEvents = 'none';
+                                if(next > max) winCb();
                             } else {
                                 loseCb("MAUVAIS ORDRE");
                             }
@@ -693,16 +882,15 @@
                 },
                 cleanup: () => {}
             },
-            // --- NEW LEVELS ---
+            // LEVEL 7: Precision (CORRIGÉ: Plantage)
             {
                 name: "PRÉCISION !",
                 type: 'action',
                 setup: (container, diff, winCb, loseCb) => {
                     const div = document.createElement('div');
                     div.className = 'prec-container';
-                    // Zone cible aléatoire mais centrée un peu
-                    const targetW = 15;
-                    const targetLeft = 20 + Math.random() * 60;
+                    const targetW = Math.max(8, 15 - diff);
+                    const targetLeft = Rand(20, 80 - targetW);
                     div.innerHTML = `
                         <div class="prec-target" style="left:${targetLeft}%; width:${targetW}%"></div>
                         <div class="prec-cursor" style="left:0%"></div>
@@ -711,26 +899,25 @@
                     
                     const cursor = div.querySelector('.prec-cursor');
                     let pos = 0;
-                    let speed = 2 + (diff * 0.5); // Vitesse augmente
+                    let speed = 2 + (diff * 0.4);
                     let dir = 1;
                     let stopped = false;
 
                     const loop = setInterval(() => {
                         if(stopped) return;
                         pos += speed * dir;
-                        if(pos > 100 || pos < 0) dir *= -1;
+                        if(pos >= 100 || pos <= 0) dir *= -1;
                         cursor.style.left = pos + '%';
                     }, 16);
 
                     const check = (e) => {
-                        if(e) e.preventDefault();
-                        if(stopped) return;
+                        if(e && e.cancelable) e.preventDefault();
+                        if(stopped) return; // Prevent double click crash
                         stopped = true;
                         clearInterval(loop);
                         
                         if(pos >= targetLeft && pos <= targetLeft + targetW) {
                             cursor.style.background = "var(--accent-color)";
-                            cursor.style.boxShadow = "0 0 20px var(--accent-color)";
                             winCb();
                         } else {
                             cursor.style.background = "var(--danger-color)";
@@ -738,97 +925,371 @@
                         }
                     };
 
-                    container.onpointerdown = check;
+                    container.addEventListener('pointerdown', check);
                     return { loop, check };
                 },
-                cleanup: (d) => { clearInterval(d.loop); container.onpointerdown = null; }
+                cleanup: (d) => { 
+                    clearInterval(d.loop); 
+                    // Important: remove from container to avoid leak
+                    const c = document.getElementById('game-area');
+                    if(c) c.removeEventListener('pointerdown', d.check);
+                }
             },
+            // LEVEL 8: Math
             {
-                name: "CALCUL VITE !",
+                name: "CALCUL MENTAL",
                 type: 'action',
                 setup: (container, diff, winCb, loseCb) => {
-                    // Génération équation simple
-                    const a = Math.floor(Math.random() * 10) + 1;
-                    const b = Math.floor(Math.random() * 10) + 1;
-                    const isPlus = Math.random() > 0.5;
-                    const res = isPlus ? a + b : a - b;
+                    const a = RandInt(2, 12 + diff*2);
+                    const b = RandInt(2, 12 + diff*2);
+                    const op = Math.random() > 0.5;
+                    const res = op ? a + b : a - b;
                     
                     const eq = document.createElement('div');
                     eq.className = 'calc-eq';
-                    eq.innerText = `${a} ${isPlus ? '+' : '-'} ${b} = ?`;
+                    eq.innerText = `${a} ${op ? '+' : '-'} ${b} = ?`;
                     container.appendChild(eq);
 
-                    // Bulles réponses
-                    const bubbles = [];
                     const answers = [res];
                     while(answers.length < 5) {
-                        let wrong = res + Math.floor(Math.random() * 10) - 5;
-                        if(wrong !== res && !answers.includes(wrong)) answers.push(wrong);
+                        let w = res + RandInt(-10, 10);
+                        if(w !== res && !answers.includes(w)) answers.push(w);
                     }
-                    // Shuffle
-                    answers.sort(() => Math.random() - 0.5);
+                    answers.sort(() => Math.random()-0.5);
+
+                    const bubbles = [];
+                    let clicked = false;
 
                     answers.forEach(ans => {
                         const b = document.createElement('div');
                         b.className = 'calc-bubble';
                         b.innerText = ans;
-                        
-                        // Physics data
-                        b.x = Math.random() * (container.clientWidth - 80);
-                        b.y = Math.random() * (container.clientHeight - 80);
-                        b.vx = (Math.random() - 0.5) * (5 + diff);
-                        b.vy = (Math.random() - 0.5) * (5 + diff);
+                        b.x = Rand(20, container.clientWidth - 90);
+                        b.y = Rand(60, container.clientHeight - 90);
+                        b.vx = Rand(-3, 3);
+                        b.vy = Rand(-3, 3);
                         
                         b.onpointerdown = (e) => {
-                            e.preventDefault();
-                            e.stopPropagation(); // Stop propagation to avoid container clicks
+                            e.stopPropagation();
+                            if(clicked) return;
+                            clicked = true;
                             if(ans === res) winCb();
                             else loseCb("FAUX !");
                         };
-
                         container.appendChild(b);
                         bubbles.push(b);
                     });
 
                     const loop = setInterval(() => {
-                        const maxW = container.clientWidth - 80;
-                        const maxH = container.clientHeight - 80;
+                        const mW = container.clientWidth - 70;
+                        const mH = container.clientHeight - 70;
                         bubbles.forEach(b => {
-                            b.x += b.vx;
-                            b.y += b.vy;
-                            if(b.x < 0 || b.x > maxW) b.vx *= -1;
-                            if(b.y < 0 || b.y > maxH) b.vy *= -1;
-                            b.style.left = b.x + 'px';
-                            b.style.top = b.y + 'px';
+                            b.x += b.vx; b.y += b.vy;
+                            if(b.x < 0 || b.x > mW) b.vx *= -1;
+                            if(b.y < 0 || b.y > mH) b.vy *= -1;
+                            b.style.left = b.x+'px';
+                            b.style.top = b.y+'px';
                         });
                     }, 20);
 
-                    return loop;
+                    return { loop };
                 },
-                cleanup: (loop) => clearInterval(loop)
+                cleanup: (d) => clearInterval(d.loop)
             },
+            // LEVEL 9: Maze
+            {
+                name: "NE TOUCHE PAS LES MURS",
+                type: 'action',
+                setup: (container, diff, winCb, loseCb) => {
+                    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                    svg.setAttribute("class", "maze-svg");
+                    
+                    // Simple path generation
+                    const w = container.clientWidth;
+                    const h = container.clientHeight;
+                    // Zig zag path
+                    const pathD = `M ${w*0.1} ${h*0.2} L ${w*0.8} ${h*0.2} L ${w*0.2} ${h*0.5} L ${w*0.8} ${h*0.8} L ${w*0.5} ${h*0.9}`;
+                    
+                    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                    path.setAttribute("d", pathD);
+                    path.setAttribute("class", "maze-path");
+                    path.setAttribute("stroke-width", Math.max(30, 60 - diff * 3)); // Narrower with diff
+                    svg.appendChild(path);
+                    container.appendChild(svg);
+
+                    // Start/End
+                    const start = document.createElement('div');
+                    start.className = 'maze-start';
+                    start.innerText = "START";
+                    start.style.left = (w*0.1 - 30)+'px'; start.style.top = (h*0.2 - 30)+'px';
+                    container.appendChild(start);
+
+                    const end = document.createElement('div');
+                    end.className = 'maze-end';
+                    end.innerText = "FIN";
+                    end.style.left = (w*0.5 - 30)+'px'; start.style.top = (h*0.9 - 30)+'px'; // End pos matches path
+                    end.style.top = (h*0.9 - 30)+'px';
+                    end.style.opacity = 0.3; // Inactive
+                    container.appendChild(end);
+
+                    let tracking = false;
+                    let dead = false;
+
+                    const beginTrack = () => { tracking = true; end.style.opacity = 1; };
+                    
+                    const check = (e) => {
+                        if(!tracking || dead) return;
+                        const x = e.touches ? e.touches[0].clientX : e.clientX;
+                        const y = e.touches ? e.touches[0].clientY : e.clientY;
+                        
+                        // Check if over end
+                        const er = end.getBoundingClientRect();
+                        if(x > er.left && x < er.right && y > er.top && y < er.bottom) {
+                            tracking = false;
+                            winCb();
+                            return;
+                        }
+
+                        // Check collision with path stroke? Hard with SVG.
+                        // Easier: use elementFromPoint to see if we are ON the stroke
+                        // We need the stroke to be SAFE zone? Or WALL? 
+                        // Let's make stroke the WALL (white/grey). No, stroke is the PATH (hollow).
+                        // Let's invert: The background is lava. The path is safe.
+                        
+                        // Actually easier: The SVG path is just visual, we implement logic with points?
+                        // Or: stroke is white. If elementFromPoint is NOT the path, you die.
+                        
+                        const el = document.elementFromPoint(x, y);
+                        // The path element has pointer-events.
+                        // If we are over the path, good. If over body/container, bad.
+                        if(el !== path && el !== start && el !== end) {
+                            dead = true;
+                            loseCb("SORTIE DE ROUTE");
+                        }
+                    };
+
+                    // Path needs pointer events
+                    path.style.pointerEvents = 'auto'; 
+                    // Container background is empty space
+                    
+                    start.onpointerdown = beginTrack;
+                    container.addEventListener('pointermove', check);
+                    container.addEventListener('touchmove', check);
+                    
+                    // Stop if lifting finger
+                    const stop = () => { if(tracking && !dead) { dead = true; loseCb("LÂCHÉ TROP TÔT"); } };
+                    container.addEventListener('pointerup', stop);
+
+                    return { stop, check };
+                },
+                cleanup: (d) => {
+                    const c = document.getElementById('game-area');
+                    if(c) {
+                        c.removeEventListener('pointermove', d.check);
+                        c.removeEventListener('touchmove', d.check);
+                        c.removeEventListener('pointerup', d.stop);
+                    }
+                }
+            },
+            // LEVEL 10: Colors (Stroop)
+            {
+                name: "CLIQUE LA COULEUR",
+                type: 'action',
+                setup: (container, diff, winCb, loseCb) => {
+                    const colors = [
+                        {name: "ROUGE", hex: "#ff0000"},
+                        {name: "BLEU", hex: "#0088ff"},
+                        {name: "VERT", hex: "#00ff00"},
+                        {name: "JAUNE", hex: "#ffff00"},
+                        {name: "ROSE", hex: "#ff00ff"}
+                    ];
+                    
+                    // Pick a target color
+                    const targetIdx = RandInt(0, colors.length);
+                    const target = colors[targetIdx];
+                    
+                    // Pick a distraction text (diff color name)
+                    let textIdx = RandInt(0, colors.length);
+                    while(textIdx === targetIdx) textIdx = RandInt(0, colors.length);
+                    
+                    // Pick a distraction ink (diff from target hex, maybe same as text)
+                    let inkIdx = RandInt(0, colors.length);
+                    while(inkIdx === targetIdx) inkIdx = RandInt(0, colors.length);
+
+                    const title = document.createElement('div');
+                    title.className = 'color-word';
+                    title.innerText = target.name; // Text says "ROUGE"
+                    title.style.color = colors[inkIdx].hex; // Ink is Blue
+                    container.appendChild(title);
+                    
+                    // Question logic: "Clique la couleur du TEXTE" ou "Clique le MOT"
+                    // Hardcore: "CLIQUE LA COULEUR DE L'ENCRE" vs "CLIQUE LE MOT ÉCRIT"
+                    // Let's keep it simple for fast reaction: "CLIQUE [COLOR]"
+                    // But to trick, we show the word "BLUE" colored in Red.
+                    // Instruction at top: "CLIQUE LA COULEUR" (Meaning the ink)
+                    // Wait, that's confusing in 10s.
+                    // Let's do: Instruction "CLIQUE LE MOT: [ROUGE]" (written in blue)
+                    // User must click the button that is red.
+                    
+                    // Simpler: Just buttons. Text says "ROUGE" (in blue). Click the Red button.
+                    
+                    const opts = document.createElement('div');
+                    opts.className = 'color-options';
+                    
+                    // Shuffle buttons
+                    const btns = [...colors].sort(() => Math.random() - 0.5);
+                    
+                    let solved = false;
+                    btns.forEach(c => {
+                        const b = document.createElement('div');
+                        b.className = 'color-btn';
+                        b.style.backgroundColor = c.hex;
+                        b.style.color = '#000'; // Contrast?
+                        // Or just colored squares
+                        b.style.width = '80px';
+                        b.style.height = '80px';
+                        b.style.border = '2px solid #fff';
+                        
+                        b.onpointerdown = () => {
+                            if(solved) return;
+                            if(c.name === target.name) {
+                                solved = true;
+                                winCb();
+                            } else {
+                                loseCb("MAUVAISE COULEUR");
+                            }
+                        };
+                        opts.appendChild(b);
+                    });
+                    container.appendChild(opts);
+                    
+                    return null;
+                },
+                cleanup: () => {}
+            },
+            // LEVEL 11: Reflexe
+            {
+                name: "ATTENDS LE VERT...",
+                type: 'action',
+                setup: (container, diff, winCb, loseCb) => {
+                    const bg = document.createElement('div');
+                    bg.className = 'reaction-bg';
+                    bg.style.backgroundColor = '#220000';
+                    bg.innerText = "ATTENDS...";
+                    container.appendChild(bg);
+                    
+                    let state = 'wait'; // wait, go, done
+                    const waitTime = Rand(1000, 4000); // 1 to 4s
+                    
+                    const timeout = setTimeout(() => {
+                        if(state !== 'wait') return;
+                        state = 'go';
+                        bg.style.backgroundColor = '#00ff00';
+                        bg.style.color = '#000';
+                        bg.innerText = "CLIQUE !";
+                    }, waitTime);
+                    
+                    bg.onpointerdown = () => {
+                        if(state === 'wait') {
+                            clearTimeout(timeout);
+                            loseCb("TROP TÔT !");
+                        } else if(state === 'go') {
+                            state = 'done';
+                            winCb();
+                        }
+                    };
+                    
+                    return { timeout };
+                },
+                cleanup: (d) => clearTimeout(d.timeout)
+            },
+            // LEVEL 12: Count
+            {
+                name: "COMPTE LES CERCLES",
+                type: 'action',
+                setup: (container, diff, winCb, loseCb) => {
+                    const shapes = ['circle', 'square', 'triangle'];
+                    const targetShape = 'circle';
+                    
+                    let count = 0;
+                    const totalItems = RandInt(10, 25);
+                    
+                    for(let i=0; i<totalItems; i++) {
+                        const el = document.createElement('div');
+                        const isTarget = Math.random() > 0.6;
+                        if(isTarget) count++;
+                        
+                        const size = Rand(30, 60);
+                        el.style.width = size+'px';
+                        el.style.height = size+'px';
+                        el.style.position = 'absolute';
+                        el.style.left = Rand(0, container.clientWidth-60)+'px';
+                        el.style.top = Rand(0, container.clientHeight-60)+'px';
+                        el.style.border = '3px solid #fff';
+                        
+                        if(isTarget) {
+                            el.style.borderRadius = '50%'; // Circle
+                            el.style.borderColor = varColor('--accent-color');
+                        } else {
+                            el.style.borderRadius = '0%'; // Square
+                            el.style.borderColor = '#555';
+                        }
+                        container.appendChild(el);
+                    }
+                    
+                    // UI for answering
+                    const ui = document.createElement('div');
+                    ui.style.position = 'absolute';
+                    ui.style.bottom = '20px';
+                    ui.style.display = 'flex';
+                    ui.style.gap = '20px';
+                    
+                    // Generate options (correct + 2 wrong)
+                    const opts = [count, count + RandInt(1,3), count - RandInt(1,3)].filter(n => n>=0);
+                    // Ensure uniqueness and size
+                    while(opts.length < 3) {
+                         let n = RandInt(1, 15);
+                         if(!opts.includes(n)) opts.push(n);
+                    }
+                    opts.sort(() => Math.random()-0.5);
+                    
+                    opts.forEach(n => {
+                        const btn = document.createElement('button');
+                        btn.className = 'btn-main';
+                        btn.innerText = n;
+                        btn.style.padding = '10px 20px';
+                        btn.onclick = () => {
+                            if(n === count) winCb();
+                            else loseCb("FAUX COMPTE");
+                        };
+                        ui.appendChild(btn);
+                    });
+                    
+                    container.appendChild(ui);
+                    return null;
+                },
+                cleanup: () => {}
+            },
+            // LEVEL 13: Memory Keypad
             {
                 name: "MÉMOIRE FLASH",
                 type: 'action',
                 setup: (container, diff, winCb, loseCb) => {
-                    // Générer code
-                    const code = Math.floor(Math.random() * 900) + 100; // 100-999
-                    const codeStr = code.toString();
+                    const codeLen = 3 + Math.floor(diff/3);
+                    let code = "";
+                    for(let i=0; i<codeLen; i++) code += RandInt(1, 10);
                     
                     const display = document.createElement('div');
                     display.className = 'memo-display';
-                    display.innerText = codeStr;
+                    display.innerText = code;
                     container.appendChild(display);
 
                     let input = "";
-
-                    // Cacher après 0.5s - 1s (selon difficulté)
-                    const hideTime = Math.max(400, 1000 - diff * 100);
+                    const hideTime = Math.max(500, 1500 - diff * 100);
                     
                     const timer = setTimeout(() => {
                         display.style.display = 'none';
                         
-                        // Show Keypad
                         const pad = document.createElement('div');
                         pad.className = 'keypad';
                         for(let i=1; i<=9; i++) {
@@ -839,17 +1300,8 @@
                                 e.preventDefault();
                                 AudioSys.click();
                                 input += i;
-                                
-                                // Check progressive
-                                if(input.length === codeStr.length) {
-                                    if(input === codeStr) winCb();
-                                    else loseCb("MAUVAIS CODE");
-                                } else if(input[input.length-1] !== codeStr[input.length-1]) {
-                                    // Hardcore: fail immediately on wrong digit?
-                                    // Let's be slightly nice, fail at end or immediately?
-                                    // Hardcore = fail immediately
-                                    loseCb("MAUVAIS CHIFFRE");
-                                }
+                                if(input === code) winCb();
+                                else if(!code.startsWith(input)) loseCb("MAUVAIS CODE");
                             };
                             pad.appendChild(k);
                         }
@@ -860,8 +1312,157 @@
                     return timer;
                 },
                 cleanup: (t) => clearTimeout(t)
+            },
+            // LEVEL 14: Alternator
+            {
+                name: "GAUCHE / DROITE",
+                type: 'action',
+                setup: (container, diff, winCb, loseCb) => {
+                    // Two buttons, must click L then R then L...
+                    const w = container.clientWidth;
+                    const b1 = document.createElement('div');
+                    b1.className = 'key-btn';
+                    b1.innerText = "L";
+                    b1.style.position = 'absolute';
+                    b1.style.left = '10%'; b1.style.top = '40%';
+                    
+                    const b2 = document.createElement('div');
+                    b2.className = 'key-btn';
+                    b2.innerText = "R";
+                    b2.style.position = 'absolute';
+                    b2.style.right = '10%'; b2.style.top = '40%';
+                    
+                    container.appendChild(b1);
+                    container.appendChild(b2);
+                    
+                    let target = 'L';
+                    let count = 10 + diff*2;
+                    
+                    const update = () => {
+                        if(count <= 0) { winCb(); return; }
+                        if(target === 'L') {
+                            b1.style.borderColor = '#0f0'; b1.style.color = '#0f0';
+                            b2.style.borderColor = '#555'; b2.style.color = '#555';
+                        } else {
+                            b2.style.borderColor = '#0f0'; b2.style.color = '#0f0';
+                            b1.style.borderColor = '#555'; b1.style.color = '#555';
+                        }
+                    };
+                    
+                    const click = (side) => {
+                        if(side === target) {
+                            AudioSys.click();
+                            count--;
+                            target = target === 'L' ? 'R' : 'L';
+                            update();
+                        } else {
+                            loseCb("MAUVAIS CÔTÉ");
+                        }
+                    };
+                    
+                    b1.onpointerdown = () => click('L');
+                    b2.onpointerdown = () => click('R');
+                    update();
+                    
+                    return null;
+                },
+                cleanup: () => {}
+            },
+            // LEVEL 15: Boss
+            {
+                name: "LE COEUR DU SYSTÈME",
+                type: 'survival', // Sort of
+                setup: (container, diff, winCb, loseCb) => {
+                    // A boss core in middle. Need to click it 10 times.
+                    // While dodging spinning hazards.
+                    
+                    const core = document.createElement('div');
+                    core.className = 'boss-core';
+                    core.innerText = "10";
+                    container.appendChild(core);
+                    
+                    let hp = 10;
+                    
+                    // Hazards
+                    const orbs = [];
+                    const numOrbs = 6;
+                    const cx = container.clientWidth/2;
+                    const cy = container.clientHeight/2;
+                    
+                    for(let i=0; i<numOrbs; i++) {
+                        const o = document.createElement('div');
+                        o.className = 'hazard';
+                        o.style.width = '30px'; o.style.height = '30px';
+                        o.style.borderRadius = '50%';
+                        container.appendChild(o);
+                        orbs.push({el:o, angle: (i/numOrbs)*Math.PI*2, dist: 150});
+                    }
+                    
+                    let angleBase = 0;
+                    let active = true;
+                    
+                    core.onpointerdown = () => {
+                        if(!active) return;
+                        hp--;
+                        core.innerText = hp;
+                        AudioSys.click();
+                        // Push back orbs
+                        orbs.forEach(o => o.dist += 20);
+                        
+                        if(hp <= 0) {
+                            active = false;
+                            winCb();
+                        }
+                    };
+                    
+                    // Mouse tracking for collision
+                    let mx = 0, my = 0;
+                    const move = (e) => {
+                        if(e.touches) { mx = e.touches[0].clientX; my = e.touches[0].clientY; }
+                        else { mx = e.clientX; my = e.clientY; }
+                    };
+                    window.addEventListener('mousemove', move);
+                    window.addEventListener('touchmove', move);
+
+                    const loop = requestAnimationFrame(function anim() {
+                        if(!active) return;
+                        angleBase += 0.05;
+                        
+                        orbs.forEach(o => {
+                            // Orbit logic
+                            o.dist = Math.max(80, o.dist - 0.5); // Spiral in
+                            o.angle += 0.02;
+                            
+                            const x = cx + Math.cos(o.angle + angleBase) * o.dist;
+                            const y = cy + Math.sin(o.angle + angleBase) * o.dist;
+                            
+                            o.el.style.left = (x-15)+'px';
+                            o.el.style.top = (y-15)+'px';
+                            
+                            // Hit check with mouse cursor (estimated as point)
+                            const dx = mx - x;
+                            const dy = my - y;
+                            if(Math.sqrt(dx*dx + dy*dy) < 25) {
+                                active = false;
+                                loseCb("DÉTRUIT PAR LE BOSS");
+                            }
+                        });
+                        if(active) requestAnimationFrame(anim);
+                    });
+                    
+                    return { stop: () => active=false, move };
+                },
+                cleanup: (d) => {
+                    d.stop();
+                    window.removeEventListener('mousemove', d.move);
+                    window.removeEventListener('touchmove', d.move);
+                }
             }
         ];
+
+        function varColor(name) {
+             return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        }
 
         // --- ENGINE ---
         const Game = {
@@ -879,6 +1480,7 @@
                 ind: document.getElementById('level-indicator'),
                 start: document.getElementById('start-screen'),
                 over: document.getElementById('game-over-screen'),
+                win: document.getElementById('win-screen'),
                 flash: document.getElementById('flash-overlay'),
                 reason: document.getElementById('death-reason'),
                 final: document.getElementById('final-level'),
@@ -889,8 +1491,8 @@
                 AudioSys.init();
                 this.els.start.classList.add('hidden');
                 this.els.over.classList.add('hidden');
+                this.els.win.classList.add('hidden');
                 this.lvl = 0;
-                this.diff = 0;
                 this.playLevel();
             },
 
@@ -900,25 +1502,37 @@
             },
 
             playLevel: function() {
+                if(this.lvl >= Levels.length) {
+                    this.gameWin();
+                    return;
+                }
+
                 this.active = true;
-                const def = Levels[this.lvl % Levels.length];
+                const def = Levels[this.lvl];
                 
-                // Temps de base très court (8s) qui diminue légèrement
-                const baseTime = Math.max(5, 8.00 - (this.diff * 0.2)); 
+                // Difficulty scaling
+                this.diff = Math.floor(this.lvl / 3); 
+                
+                // Time adjustment
+                const baseTime = Math.max(4, 9.00 - (this.lvl * 0.2)); 
                 this.timeLeft = baseTime;
                 
                 this.els.area.innerHTML = '';
-                this.els.ind.innerText = `LVL ${this.lvl+1}`;
+                this.els.ind.innerText = `LVL ${this.lvl+1} / 15`;
                 this.els.title.innerText = def.name;
                 
-                this.diff = Math.floor(this.lvl / Levels.length);
-                
-                this.cleaner = def.setup(
-                    this.els.area, 
-                    this.diff, 
-                    () => this.win(), 
-                    (r) => this.fail(r)
-                );
+                // Safe setup call
+                try {
+                    this.cleaner = def.setup(
+                        this.els.area, 
+                        this.lvl, // Use level as difficulty factor directly
+                        () => this.win(), 
+                        (r) => this.fail(r)
+                    );
+                } catch(e) {
+                    console.error("Level Setup Error", e);
+                    this.fail("ERREUR CRITIQUE");
+                }
 
                 const startT = performance.now();
                 this.loop(startT, baseTime, def.type);
@@ -931,15 +1545,21 @@
                 
                 // UI
                 this.els.txt.innerText = Math.max(0, this.timeLeft).toFixed(2);
-                this.els.bar.style.width = (this.timeLeft/totalT*100)+'%';
+                this.els.bar.style.width = (Math.max(0, this.timeLeft)/totalT*100)+'%';
                 
-                // Win/Loss Condition
+                // Conditions
                 if(this.timeLeft <= 0) {
-                    if(type === 'survival') this.win(); // SURVIVAL GAGNE A 0
-                    else this.fail("TROP LENT");        // ACTION PERD A 0
+                    if(type === 'survival') this.win();
+                    else this.fail("TROP LENT");
                 } else {
                     this.timerId = requestAnimationFrame(() => this.loop(startT, totalT, type));
                 }
+            },
+
+            penalty: function(secs) {
+                this.timeLeft -= secs;
+                this.els.area.classList.add('shake-anim');
+                setTimeout(() => this.els.area.classList.remove('shake-anim'), 200);
             },
 
             win: function() {
@@ -947,8 +1567,7 @@
                 this.active = false;
                 cancelAnimationFrame(this.timerId);
                 
-                const def = Levels[this.lvl % Levels.length];
-                if(def.cleanup) def.cleanup(this.cleaner);
+                this.doCleanup();
                 
                 AudioSys.win();
                 this.els.flash.style.opacity = 0.8;
@@ -957,7 +1576,7 @@
                 setTimeout(() => {
                     this.lvl++;
                     this.playLevel();
-                }, 400);
+                }, 500);
             },
 
             fail: function(reason) {
@@ -965,14 +1584,28 @@
                 this.active = false;
                 cancelAnimationFrame(this.timerId);
                 
-                const def = Levels[this.lvl % Levels.length];
-                if(def.cleanup) def.cleanup(this.cleaner);
+                this.doCleanup();
                 
                 AudioSys.lose();
                 document.body.classList.add('shake-anim');
                 this.els.reason.innerText = reason;
                 this.els.final.innerText = this.lvl + 1;
                 this.els.over.classList.remove('hidden');
+            },
+
+            gameWin: function() {
+                AudioSys.win();
+                this.els.win.classList.remove('hidden');
+            },
+
+            doCleanup: function() {
+                const def = Levels[this.lvl];
+                if(def && def.cleanup && this.cleaner) {
+                    try {
+                        def.cleanup(this.cleaner);
+                    } catch(e) { console.error("Cleanup error", e); }
+                }
+                this.cleaner = null;
             }
         };
     </script>
