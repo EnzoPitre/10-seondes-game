@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>You Have 10 Seconds: 15 LEVELS</title>
+    <title>You Have 10 Seconds: 14 LEVELS</title>
     <style>
         :root {
             --bg-color: #050505;
@@ -569,7 +569,7 @@
     <!-- START MENU -->
     <div id="start-screen" class="overlay">
         <h1>You Have<br>10 Seconds</h1>
-        <h2 style="color: var(--danger-color); letter-spacing: 2px;">15 DÉFIS EXTRÊMES</h2>
+        <h2 style="color: var(--danger-color); letter-spacing: 2px;">14 DÉFIS EXTRÊMES</h2>
         <p>Les niveaux sont impitoyables.<br>Le temps est contre toi.<br>Bonne chance.</p>
         <button class="btn-main" onclick="Game.start()">LANCER</button>
     </div>
@@ -578,14 +578,14 @@
     <div id="game-over-screen" class="overlay hidden">
         <h1 style="color: var(--danger-color)">ÉCHEC</h1>
         <h2 id="death-reason" style="color: #fff">TROP LENT</h2>
-        <p>Niveau atteint: <span id="final-level" style="color:var(--accent-color); font-weight:bold; font-size:1.5rem">1</span> / 15</p>
+        <p>Niveau atteint: <span id="final-level" style="color:var(--accent-color); font-weight:bold; font-size:1.5rem">1</span> / 14</p>
         <button class="btn-main" onclick="Game.restart()">RÉESSAYER</button>
     </div>
 
     <!-- WIN SCREEN -->
     <div id="win-screen" class="overlay hidden">
         <h1 style="color: var(--accent-color)">VICTOIRE</h1>
-        <p>Tu as survécu aux 15 niveaux.<br>Tu es une machine.</p>
+        <p>Tu as survécu aux 14 niveaux.<br>Tu es une machine.</p>
         <button class="btn-main" onclick="Game.start()">REJOUER</button>
     </div>
 
@@ -646,82 +646,7 @@
                     if(obj.btn) obj.btn.onpointerdown = null; 
                 }
             },
-            // LEVEL 2: Survival (CORRIGÉ: Apparition)
-            {
-                name: "ESQUIVE (ROUGE = DANGER)",
-                type: 'survival',
-                setup: (container, diff, winCb, loseCb) => {
-                    let playing = true;
-                    const player = document.createElement('div');
-                    player.className = 'player-cursor';
-                    container.appendChild(player);
-                    
-                    let px = container.clientWidth/2, py = container.clientHeight/2;
-                    player.style.left = px+'px'; player.style.top = py+'px';
-                    
-                    const move = (e) => {
-                        if(e.touches) { px = e.touches[0].clientX; py = e.touches[0].clientY; }
-                        else { px = e.clientX; py = e.clientY; }
-                        // Clamp
-                        px = Math.max(0, Math.min(container.clientWidth, px));
-                        py = Math.max(0, Math.min(container.clientHeight, py));
-                        player.style.left = px+'px'; player.style.top = py+'px';
-                    };
-                    
-                    window.addEventListener('mousemove', move);
-                    window.addEventListener('touchmove', move, {passive:false});
-                    
-                    const hazards = [];
-                    const count = 15 + diff * 2;
-                    
-                    for(let i=0; i<count; i++) {
-                        const h = document.createElement('div');
-                        h.className = 'hazard';
-                        const size = Rand(20, 50);
-                        h.style.width = size+'px'; h.style.height = size+'px';
-                        
-                        // FIX: Spawn logic to ensure some are on screen immediately but above player
-                        h.x = Rand(0, container.clientWidth - size);
-                        // Start some higher up (-600), some just above (-50)
-                        h.y = Rand(-800, -50); 
-                        h.speed = Rand(4, 8) + (diff * 0.5);
-                        
-                        container.appendChild(h);
-                        hazards.push({el:h, size:size, speed:h.speed, x:h.x, y:h.y});
-                    }
-                    
-                    const loop = requestAnimationFrame(function anim() {
-                        if(!playing) return;
-                        hazards.forEach(h => {
-                            h.y += h.speed;
-                            // Reset if too low
-                            if(h.y > container.clientHeight) { 
-                                h.y = -50; 
-                                h.x = Rand(0, container.clientWidth-h.size); 
-                                h.speed = Rand(5, 9) + (diff*0.5);
-                            }
-                            h.el.style.transform = `translate(${h.x}px, ${h.y}px)`;
-                            
-                            // Collision
-                            const dx = px - (h.x + h.size/2);
-                            const dy = py - (h.y + h.size/2);
-                            const dist = Math.sqrt(dx*dx + dy*dy);
-                            if (dist < (12 + h.size/2)) { // 12 is player radius
-                                playing = false;
-                                loseCb("TOUCHÉ !");
-                            }
-                        });
-                        if(playing) requestAnimationFrame(anim);
-                    });
-                    
-                    return { move, stop: () => playing=false };
-                },
-                cleanup: (d) => { 
-                    d.stop(); 
-                    window.removeEventListener('mousemove', d.move); 
-                    window.removeEventListener('touchmove', d.move); 
-                }
-            },
+            // LEVEL 2 WAS SURVIVAL - REMOVED
             // LEVEL 3: Spam
             {
                 name: "SPAMME LE BOUTON !",
@@ -1518,7 +1443,7 @@
                 this.timeLeft = baseTime;
                 
                 this.els.area.innerHTML = '';
-                this.els.ind.innerText = `LVL ${this.lvl+1} / 15`;
+                this.els.ind.innerText = `LVL ${this.lvl+1} / ${Levels.length}`;
                 this.els.title.innerText = def.name;
                 
                 // Safe setup call
